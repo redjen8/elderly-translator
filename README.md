@@ -17,7 +17,8 @@
 3. Worker 이름을 `elderly-translator`로 둡니다. `wrangler.jsonc`의 `name`과 다르면 빌드가 실패합니다.
 4. 빌드 명령은 비우고, 배포 명령은 `npx wrangler deploy`로 두고 **Save and Deploy**를 누릅니다.
 
-그다음부터는 기본 브랜치에 푸시할 때마다 배포됩니다.
+그다음부터는 기본 브랜치인 `master`에 푸시할 때마다 배포됩니다. Worker의 **Settings > Builds**에서 운영 브랜치가 `master`인지 확인하세요.
+이미 있는 Worker에 저장소를 연결했다면 다음 푸시부터 빌드가 시작됩니다.
 정적 파일 요청은 [무료이고 횟수 제한이 없습니다](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
 
 ## 말투 세 가지
