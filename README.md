@@ -3,6 +3,7 @@
 평범한 한국어 문장을 1980~90년대 말투로 바꿔 주는 웹앱입니다. 서버가 없고, 입력한 글은 브라우저 밖으로 나가지 않습니다.
 
 - `public/index.html`: 앱 전체(화면, 변환 엔진)
+- `public/og.png`: 공유 썸네일. 원본은 `tools/og.html`
 - `test/engine.test.mjs`: 변환 규칙 검사 (`npm test`)
 - `wrangler.jsonc`: Cloudflare Workers 정적 배포 설정
 
