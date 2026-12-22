@@ -102,7 +102,8 @@ footer{padding-top:28px;padding-bottom:36px;color:var(--soft);font-size:15px}
 <dialog id="sheet" aria-labelledby="sheettitle">
   <h2 id="sheettitle">사진을 길게 눌러 저장하세요</h2>
   <img id="shot" alt="번역 결과 사진">
-  <div class="row"><button id="share" class="main" type="button">공유하거나 저장</button><button id="down" type="button">파일로 받기</button><button id="close" type="button">닫기</button></div>
+  <p id="kakaohint" hidden>저장이 안 되면 다른 브라우저로 열어 다시 저장해 주세요. 쓰던 문장은 그대로 옮겨집니다.</p>
+  <div class="row"><button id="share" class="main" type="button">공유하거나 저장</button><button id="down" type="button">파일로 받기</button><button id="outside" type="button" hidden>다른 브라우저로 열기</button><button id="close" type="button">닫기</button></div>
 </dialog>
 <footer>입력한 글은 어디로도 전송되지 않고 이 브라우저 안에서만 바뀝니다. 규칙으로 바꾸는 방식이라 복잡한 문장은 일부만 바뀔 수 있습니다.</footer>
 
@@ -629,6 +630,13 @@ const Neulk = (() => {
   for (const n of ['era', 'level']) { const el = document.querySelector(`input[name=${n}][value="${store.get(n === 'era' ? 'mood' : n) || ''}"]`); if (el) el.checked = true; $(n).addEventListener('change', render); }
   $('examples').append(...EX.map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { $('src').value = t; render(); $('src').scrollIntoView({ block: 'center' }); }; return b; }));
   $('src').value = EX[1] + ' ' + EX[4];
+  // 카카오톡에서 "다른 브라우저로 열기"로 넘어온 상태를 되살린다
+  const from = new URLSearchParams(location.hash.slice(1));
+  if (from.has('text')) {
+    $('src').value = from.get('text'); seed = parseInt(from.get('seed'), 10) || 0; $('withsrc').checked = from.get('withsrc') !== '0';
+    for (const n of ['era', 'level']) for (const el of document.querySelectorAll(`input[name=${n}]`)) if (el.value === from.get(n)) el.checked = true;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   $('src').addEventListener('input', render);
   $('clear').onclick = () => { $('src').value = ''; render(); $('src').focus(); };
   $('again').onclick = () => { seed++; render(); };
@@ -679,6 +687,14 @@ const Neulk = (() => {
     return cv;
   }
   let file = null;
+  const KAKAO = /KAKAOTALK/i.test(navigator.userAgent), INAPP = KAKAO || /NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+  // 앱 안 브라우저는 blob 내려받기를 지원하지 않아 눌러도 반응이 없으므로 버튼을 감춘다
+  $('down').hidden = INAPP; $('outside').hidden = $('kakaohint').hidden = !KAKAO;
+  // 문장은 # 뒤에 실어 서버로 전송되지 않게 한다
+  $('outside').onclick = () => {
+    const state = new URLSearchParams({ text: $('src').value, era: get('era'), level: get('level'), seed, withsrc: $('withsrc').checked ? 1 : 0 });
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href.split('#')[0] + '#' + state);
+  };
   const save = () => { const a = document.createElement('a'), u = URL.createObjectURL(file); a.href = u; a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); };
   $('photo').onclick = async () => {
     const btn = $('photo'); btn.disabled = true; btn.textContent = '만드는 중';
@@ -687,7 +703,7 @@ const Neulk = (() => {
       if (!blob) throw new Error('canvas');
       file = new File([blob], 'neulkkeu.png', { type: 'image/png' });
       // 휴대폰과 앱 안 브라우저는 파일 내려받기가 막히는 일이 많아 사진을 띄워 준다
-      if (matchMedia('(pointer:coarse)').matches || /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)) {
+      if (matchMedia('(pointer:coarse)').matches || INAPP) {
         $('shot').src = cv.toDataURL('image/png');
         $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
         $('sheet').showModal();
