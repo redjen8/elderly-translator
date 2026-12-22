@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Cloudflare 대시보드의 Worker 이름과 같아야 자동 배포가 된다
+  "name": "elderly-translator",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "elderly-translator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "test": "node --test"
+  }
+}
