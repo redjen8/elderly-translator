@@ -16,174 +16,165 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="날씨가 정말 좋습니다. → 캬~ 날씨가 완전 캡짱이라니까~!">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f8e9b4">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f6c3cf'/><path d='M7 8h17v5H12v3h11v5H12v6H7z' fill='%233d3346'/></svg>">
+<meta name="theme-color" content="#f3f1f0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23f49a84'/><path d='M7 8h17v5H12v3h11v5H12v6H7z' fill='%232c1b1a'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gamja+Flower&family=Gowun+Dodum&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gothic+A1:wght@400;700&display=swap">
 <style>
-/* 다꾸(다이어리 꾸미기) 스티커 디자인. 말투마다 색인표와 메모지 색만 바뀐다 */
-:root{color-scheme:light;--bg:#f8e9b4;--ink:#3d3346;--soft:#5d5067;--paper:#fffefb;--grid:#efe9dc;--tab:#f6c3cf;--memo:#fde3e8;
---body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--head:"Gamja Flower","Gowun Dodum",cursive;--hand:"Gaegu","Gowun Dodum",cursive}
-:root[data-era="80"]{--tab:#f3d38a;--memo:#fdf0c4}
-:root[data-era="90"]{--tab:#bcd3ef;--memo:#e2edfa}
-:root[data-era="2000"]{--tab:#c5dfb8;--memo:#e6f2de}
+/* 추억의 과자 봉지 디자인. 바탕은 차분하게 두고 번역문이 찍힌 봉지만 말투마다 다른 색을 쓴다 */
+:root{color-scheme:light;--bg:#f3f1f0;--ink:#2c1b1a;--soft:#665451;--paper:#fff;--rule:#ddd6d2;--pack:#f49a84;--crimp:#d9694f;
+--body:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--head:"Black Han Sans","Gothic A1",sans-serif;--print:"Do Hyeon","Gothic A1",sans-serif}
+:root[data-era="80"]{--pack:#f2c25e;--crimp:#cf9526}
+:root[data-era="90"]{--pack:#9dbdec;--crimp:#5f8bcb}
+:root[data-era="2000"]{--pack:#a5d19b;--crimp:#64a25a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
-main,header,footer{max-width:1120px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
-header{padding-top:36px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
-.name{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
-h1{font:400 clamp(42px,6vw,64px)/1.1 var(--head);margin:0;white-space:nowrap;-webkit-text-stroke:11px #fff;paint-order:stroke fill;filter:drop-shadow(0 3px 2px #3d334633);transform:rotate(-2deg)}
-.name p{margin:0;max-width:13em}
-fieldset{border:0;margin:0;padding:0;display:flex}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+main,footer{max-width:1160px;margin:auto;padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left))}
+main{padding-top:36px;display:grid;grid-template:"name level" auto "era era" auto "cols cols" auto/minmax(0,1fr) auto;gap:22px}
+header{grid-area:name}
+h1{font:400 clamp(38px,5vw,54px)/1.05 var(--head);margin:0}
+header p{margin:6px 0 0}
+fieldset{border:0;margin:0;padding:0}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 label.opt{position:relative;display:flex}
 label.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-label.opt span{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-align:center}
+label.opt span{display:flex;align-items:center;justify-content:center;width:100%;text-align:center;font-weight:700}
 label.opt input:focus-visible+span,button:focus-visible,textarea:focus-visible,.check input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-button{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border:0;border-radius:24px;background:#fff;color:var(--ink);font:700 16px/1.4 var(--body);box-shadow:0 2px 0 #3d334638;cursor:pointer}
+button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink);font:700 16px/1.3 var(--body);cursor:pointer}
 button.main{background:var(--ink);color:#fff}
 button:disabled{opacity:.5;cursor:default}
-/* 진하기: 고른 단계까지 하트가 채워진다 */
-#level{gap:4px;padding:4px;border-radius:26px;background:#ffffffbf}
-#level span{min-height:44px;padding:0 16px;border-radius:22px;font-size:15px;white-space:nowrap}
+#level{grid-area:level;align-self:end;display:flex;border:2px solid var(--ink);border-radius:8px;background:var(--paper)}
+#level span{min-height:46px;padding:0 20px;font-size:16px;white-space:nowrap}
 #level input:checked+span{background:var(--ink);color:#fff}
-.heart{width:18px;height:18px;flex:none;fill:#ec8fa2;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-#level label:has(:checked)~label .heart{fill:#fff}
-/* 말투: 노트 위로 튀어나온 색인표 */
-#era{align-items:flex-end;gap:8px;height:60px;padding:0 28px}
-#era span{min-height:46px;padding:0 22px;border-radius:14px 14px 0 0;background:var(--paper);font-size:17px;line-height:1.25}
-#era input:checked+span{min-height:56px;background:var(--tab);font-weight:700}
-#era input:focus-visible+span{outline-offset:-4px}
-/* 모눈 노트 */
-.box{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:44px;padding:26px 36px 44px;border-top:8px solid var(--tab);border-radius:0 0 24px 24px;background:linear-gradient(var(--grid) 1px,#0000 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,#0000 1px) 0 0/22px 22px,var(--paper);box-shadow:0 8px 20px #6e561e29}
-.box section{position:relative;display:flex;flex-direction:column;min-height:300px}
-.top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+#era{grid-area:era;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#era span{min-height:64px;gap:12px;padding:8px 12px;border:2px solid #d8d3cf;border-radius:8px;background:var(--paper);line-height:1.2}
+#era input:checked+span{border-color:var(--ink);background:var(--pack)}
+#era svg{width:30px;height:36px;flex:none;fill:none;stroke:var(--ink);stroke-linejoin:round}
+.cols{grid-area:cols;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px;align-items:start}
+.side{display:flex;flex-direction:column;gap:20px}
 h2{font:700 16px/1.4 var(--body);margin:0}
-#clear{min-height:44px;padding:0 6px;background:none;box-shadow:none;color:var(--soft);font-weight:400;font-size:15px}
-textarea{flex:1;width:100%;min-height:200px;resize:vertical;border:0;border-radius:6px;background:transparent;color:inherit;font:20px/1.7 var(--body);padding:0}
+/* 포장지 뒷면의 표시 사항 같은 표 */
+.label{border:2px solid var(--ink);border-radius:6px;background:var(--paper)}
+.label .top{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 6px 0 14px;background:var(--ink);color:#fff}
+.label h2{font-size:15px}
+#clear{border:0;padding:0 8px;background:none;color:#fff;font-weight:400;font-size:15px}
+#clear:focus-visible{outline-color:#fff;outline-offset:-4px}
+textarea{display:block;width:100%;min-height:128px;resize:vertical;border:0;background:transparent;color:inherit;font:18px/1.65 var(--body);padding:14px}
+textarea:focus-visible{outline-offset:-3px}
 textarea::placeholder{color:var(--soft);opacity:1}
-/* 메모지는 배경만 기울인다. 메모지 자체를 기울이면 휴대폰의 아래 고정 버튼이 화면이 아니라 메모지에 붙는다 */
-.box .memo{isolation:isolate;padding:40px 34px 24px}
-.memo::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--memo);box-shadow:0 6px 14px #3d334624;transform:rotate(-1deg)}
-.memo::after{content:"";position:absolute;top:-13px;left:calc(50% - 46px);width:92px;height:26px;background:repeating-linear-gradient(90deg,var(--tab) 0 8px,#ffffff8c 8px 14px);transform:rotate(-3deg)}
-#out{flex:1;margin:10px 0 0;min-height:150px;font:36px/1.45 var(--hand);white-space:pre-wrap}
-#out.long{font-size:26px}
-#out mark{background:var(--tab);color:inherit;font-weight:700;border-radius:5px;padding:0 3px;margin:0 -3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#out .k{white-space:nowrap}
-#out.empty{color:var(--soft)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.actions{gap:8px;margin-top:16px}.actions button{padding:0 16px}
-.memo .actions,.memo .check{margin-right:110px}
-.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-size:15px;color:var(--soft);cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions button{flex:1 1 auto;min-height:52px}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:-14px;font-size:15px;color:var(--soft);cursor:pointer}
 .check input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
-.me{position:absolute;right:18px;bottom:-26px;width:132px;height:152px;overflow:visible;transform:rotate(6deg);filter:drop-shadow(0 3px 2px #3d334638);pointer-events:none}
-#mehead{display:none}
-.star{position:absolute;overflow:visible;stroke:#fff;stroke-width:5;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 2px 1px #3d33462e);pointer-events:none}
-.s1{left:-22px;bottom:46px;width:60px;height:60px;fill:#f3b6c4;transform:rotate(-14deg)}
-.s2{left:22px;bottom:-18px;width:42px;height:42px;fill:#bcd3ef;transform:rotate(12deg)}
-.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px;margin-top:40px}
-.lower h2{margin-bottom:10px}
-.examples .row{gap:8px}
-.examples button{min-height:44px;padding:8px 16px;border:2px dashed #0000;background:#ffffff8c;box-shadow:none;font-weight:400;font-size:15px;text-align:left}
-.examples button:hover,.examples button[aria-pressed=true]{background:#fff}
-.examples button[aria-pressed=true]{border-color:var(--ink)}
-.notes ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.notes li{padding:10px 14px;border-radius:12px;background:var(--paper);box-shadow:0 2px 4px #3d33461a;font-size:16px}
-.notes b{padding:0 4px;border-radius:4px;background:var(--tab)}
-.notes small{display:block;margin-top:2px;font-size:14px;color:var(--soft)}
-dialog{width:min(92vw,520px);max-height:92vh;overflow:auto;padding:20px;border:0;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 12px 40px #3d334666}
-dialog::backdrop{background:#3d3346b3}
+.examples h2{margin-bottom:10px}
+.examples button{border-width:1.5px;font-weight:400;font-size:15px}
+.examples button[aria-pressed=true]{background:var(--ink);color:#fff}
+.notes ul{list-style:none;margin:0;padding:4px 14px}
+.notes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;padding:10px 0;font-size:16px;line-height:1.45}
+.notes li+li{border-top:1px solid var(--rule)}
+.notes small{font-size:14px;color:var(--soft)}
+/* 봉지: 위아래를 톱니로 자르고 줄무늬로 접힌 자국을 낸다. 그림자는 잘리지 않게 바깥에 건다 */
+.shadow{filter:drop-shadow(0 14px 16px #2c1b1a33)}
+.pack{display:flex;flex-direction:column;min-height:520px;background:var(--pack);-webkit-mask:var(--teeth);mask:var(--teeth);
+--teeth:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/20px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/20px 51% repeat-x}
+.pack::before,.pack::after{content:"";flex:none;height:42px;background:repeating-linear-gradient(90deg,var(--crimp) 0 3px,#0000 3px 10px)}
+.front{flex:1;display:flex;flex-direction:column;padding:26px 44px 0}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h2{font:400 52px/1.1 var(--head)}
+.brand small{display:block;font:700 17px/1.4 var(--body)}
+.badge{position:relative;flex:none;display:grid;place-items:center;width:128px;height:128px;font:400 30px/1 var(--print);transform:rotate(9deg)}
+.badge svg{position:absolute;inset:0;fill:#fff;stroke:var(--ink);stroke-width:2.5;overflow:visible}
+.badge span{position:relative}
+#out{flex:1;margin:20px 0 0;min-height:180px;font:700 40px/1.5 var(--print);font-synthesis:none;white-space:pre-wrap}
+#out.long{font-size:28px}
+#out mark{background:#fff;color:inherit;border-radius:6px;padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#out .k{white-space:nowrap}
+#out.empty{font-size:32px}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.foot p{margin:0;align-self:center;font-weight:700;font-size:16px;line-height:1.5}
+.me{display:block;flex:none;width:168px;height:193px;margin-bottom:-2px}
+dialog{width:min(92vw,520px);max-height:92vh;overflow:auto;padding:20px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#2c1b1ab3}
 dialog h2{margin-bottom:10px}
 dialog img{display:block;width:100%;max-height:60vh;object-fit:contain;-webkit-touch-callout:default}
 dialog .row{margin-top:14px}
-dialog button:not(.main){background:var(--memo)}
 [hidden]{display:none!important}
-footer{padding-top:32px;padding-bottom:36px;color:var(--soft);font-size:14px}
-@media(max-width:900px){.box{gap:28px;padding-inline:24px}.box .memo{padding-inline:24px}#era{padding:0 12px}#era span{padding:0 14px;font-size:16px}#out{font-size:30px}}
+footer{padding-top:28px;padding-bottom:36px;color:var(--soft);font-size:14px}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}#era{gap:8px}#era span{gap:8px;font-size:15px}.front{padding-inline:26px}.brand h2{font-size:36px}.badge{width:92px;height:92px;font-size:22px}#out{font-size:31px}#out.long{font-size:24px}.me{width:130px;height:150px}}
 /* 휴대폰 화면 */
 @media(max-width:680px){
 body{font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-main,header,footer{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main,footer{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main{padding-top:calc(18px + env(safe-area-inset-top));grid-template:"name" auto "era" auto "level" auto "cols" auto/minmax(0,1fr);gap:14px}
 button,label.opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-header{position:relative;padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:10px;gap:10px}
-.name{width:100%;padding-right:92px}
-h1{font-size:clamp(36px,10.8vw,42px);-webkit-text-stroke-width:8px}
-.name p{max-width:none;font-size:14px;line-height:1.45}
+h1{font-size:36px}
+header p{font-size:15px;line-height:1.45}
 /* 말투는 넷, 진하기는 셋으로 한 줄을 나눠 엄지로 고르기 쉽게 한다 */
-fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-#level{width:100%}#level span{padding:0 4px}
-#era{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 12px}
-#era span{min-height:52px;padding:4px 2px;font-size:14px}#era input:checked+span{min-height:60px}
-.box{grid-template-columns:minmax(0,1fr);gap:20px;padding:8px 16px 24px;border-radius:0 0 20px 20px}
-.box section{min-height:0}
-textarea{field-sizing:content;min-height:88px;max-height:38vh;max-height:38svh;resize:none;font-size:17px}
-textarea:focus-visible{outline-width:2px;outline-offset:2px}
-.box .memo{padding:28px 18px 12px}
-.memo::before{transform:rotate(-.6deg)}
-#out{min-height:118px;margin-top:6px;font-size:27px}#out.long{font-size:22px}
-.memo .check{margin-right:0}
-#mebox{display:none}
-#mehead{display:block;top:calc(8px + env(safe-area-inset-top));right:20px;bottom:auto;width:76px;height:88px}
-.s1{left:-6px;bottom:-12px;width:38px;height:38px;fill:#f3d38a}.s2{display:none}
+#era{gap:6px}#era span{flex-direction:column;min-height:88px;gap:6px;padding:8px 2px;font-size:14px}#era svg{width:26px;height:31px}
+#era b{width:min-content;min-width:3.6em}
+#level{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#level span{padding:0 4px}
+/* 왼쪽 칸을 풀어 원래 문장, 봉지, 낱말 풀이, 예문 순서로 늘어놓는다 */
+.cols{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+.side{display:contents}
+.shadow{order:1;filter:drop-shadow(0 8px 10px #2c1b1a33)}.check{order:2;margin:-8px 0 -4px}.notes{order:3}.examples{order:4}
+textarea{field-sizing:content;min-height:84px;max-height:38vh;max-height:38svh;resize:none;font-size:17px}
+.pack{min-height:0}.pack::before,.pack::after{height:34px}
+.front{padding:16px 20px 0}
+.brand h2{font-size:33px}.brand small{font-size:14px}
+.badge{width:84px;height:84px;font-size:20px}
+#out{flex:none;margin-top:14px;min-height:122px;font-size:27px}#out.long{font-size:22px}#out.empty{font-size:24px}
+.foot p{font-size:14px}.me{width:104px;height:120px}
 /* 결과 버튼은 화면 아래에 늘 보이게 둔다 */
-.memo .actions{position:fixed;z-index:1;left:0;right:0;bottom:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--paper);box-shadow:0 -4px 12px #6e561e24}
-.actions button{min-height:52px;justify-content:center;padding:4px;font-size:15px;line-height:1.25}
-.lower{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:26px}
-/* 예문은 옆으로 밀어 본다 */
-#examples{flex-wrap:nowrap;margin:0 -16px;padding:4px 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:16px}
-#examples::-webkit-scrollbar{display:none}
-#examples button{flex:none;max-width:78vw;line-height:1.4;scroll-snap-align:start}
+.actions{position:fixed;z-index:1;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:var(--paper);border-top:2px solid var(--ink)}
+.actions button{padding:4px;font-size:15px}
 footer{padding-top:20px;padding-bottom:20px;font-size:13px}
 /* 사진 저장 화면은 아래에서 올라온 판처럼 붙인다 */
-dialog{width:100%;max-width:none;max-height:92vh;max-height:92dvh;margin:auto 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+dialog{width:100%;max-width:none;max-height:92vh;max-height:92dvh;margin:auto 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-width:2px 0 0;border-radius:12px 12px 0 0}
 dialog h2{text-align:center}
 dialog img{max-height:56vh;max-height:56dvh}
-dialog .row{gap:8px}
-dialog button{flex:1 1 40%;justify-content:center;min-height:50px}
+dialog button{flex:1 1 40%;min-height:50px}
 dialog button.main,#outside{flex-basis:100%}
 }
 </style>
 </head>
 <body>
 <svg hidden>
-  <symbol id="me-mix" viewBox="0 -8 120 138"><g stroke="#fff" stroke-width="13" fill="#fff" stroke-linejoin="round"><path d="M22 128c2-20 16-28 38-28s36 8 38 28z"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z"/><path d="M16 40C10 20 30 0 60-2c30 2 50 22 44 42L88 60H32z"/></g><circle cx="30" cy="44" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="30" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="18" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="10" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="68" cy="10" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="84" cy="18" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96" cy="30" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="44" r="14" fill="#5b4038" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#f3a7b5" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><circle cx="42" cy="32" r="11" fill="#5b4038"/><circle cx="60" cy="28" r="11" fill="#5b4038"/><circle cx="78" cy="32" r="11" fill="#5b4038"/><path d="M36 54h21c1 12-4 18-11 18s-11-6-10-18zM63 54h21c1 12-3 18-10 18s-12-6-11-18z" fill="#f0a24e" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 57h6" fill="none" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 59l5-1M68 59l5-1" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M46 80h28c-2 10-8 13-14 13s-12-3-14-13z" fill="#fff" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-  <symbol id="me-80" viewBox="0 -8 120 138"><g stroke="#fff" stroke-width="13" fill="#fff" stroke-linejoin="round"><path d="M22 128c2-20 16-28 38-28s36 8 38 28z"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z"/><path d="M22 66c-4-34 12-50 38-50s42 16 38 50z"/></g><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#8d9bb5" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><path d="M30 56c-3-26 10-38 32-38 20 0 32 12 28 38-3-10-8-15-14-17-14 1-26-1-34-8-2 10-8 14-12 25z" fill="#3b3434" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 55h19v14H38zM63 55h19v14H63zM57 60h6" fill="#fff" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="62" r="2.6" fill="#3d3346"/><circle cx="72" cy="62" r="2.6" fill="#3d3346"/><path d="M44 83c5-7 11-7 16-3 5-4 11-4 16 3-6 3-11 3-16 0-5 3-10 3-16 0z" fill="#3b3434" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 91h12" fill="none" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 102l10 10 10-10" fill="#fff" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-  <symbol id="me-90" viewBox="0 -8 120 138"><g stroke="#fff" stroke-width="13" fill="#fff" stroke-linejoin="round"><path d="M22 128c2-20 16-28 38-28s36 8 38 28z"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z"/><path d="M22 66c-4-34 12-50 38-50s42 16 38 50z"/></g><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#a7c7e7" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><path d="M60 28C48 32 38 42 36 68c-10-4-14-50 24-50s34 46 24 50c-2-26-12-36-24-40z" fill="#6b4b37" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 60c0-60 68-60 68 0" fill="none" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="54" width="13" height="22" rx="6" fill="#e98c7d" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="88" y="54" width="13" height="22" rx="6" fill="#e98c7d" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="65" r="9" fill="#fff" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="71" cy="65" r="9" fill="#fff" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="65" r="2.6" fill="#3d3346"/><circle cx="71" cy="65" r="2.6" fill="#3d3346"/><path d="M51 84c5 6 13 6 18 0" fill="none" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
-  <symbol id="me-2000" viewBox="0 -8 120 138"><g stroke="#fff" stroke-width="13" fill="#fff" stroke-linejoin="round"><path d="M22 128c2-20 16-28 38-28s36 8 38 28z"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z"/><path d="M28 50L18 84l12-4 2 12h56l2-12 12 4-10-34C96 30 84 16 62 16S24 30 28 50z"/></g><path d="M28 50L18 84l12-4 2 12 12-6h32l12 6 2-12 12 4-10-34z" fill="#8a5a3c" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#b9d8a8" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><path d="M28 62c-6-30 10-46 34-46 22 0 36 16 30 46l-9-14-4 12-9-18-6 16-10-14-8 22-8-12z" fill="#8a5a3c" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 68c3-4 9-4 12 0M42 70c3-4 9-4 12 0" fill="none" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 84h20c-2 8-6 10-10 10s-8-2-10-10z" fill="#fff" stroke="#3d3346" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="me-mix" viewBox="0 -8 120 138"><circle cx="30" cy="44" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="30" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="36" cy="18" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="10" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="68" cy="10" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="84" cy="18" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="96" cy="30" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="44" r="14" fill="#5b4038" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><circle cx="42" cy="32" r="11" fill="#5b4038"/><circle cx="60" cy="28" r="11" fill="#5b4038"/><circle cx="78" cy="32" r="11" fill="#5b4038"/><path d="M36 54h21c1 12-4 18-11 18s-11-6-10-18zM63 54h21c1 12-3 18-10 18s-12-6-11-18z" fill="#f0a24e" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M57 57h6" fill="none" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 59l5-1M68 59l5-1" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M46 80h28c-2 10-8 13-14 13s-12-3-14-13z" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="me-80" viewBox="0 -8 120 138"><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><path d="M30 56c-3-26 10-38 32-38 20 0 32 12 28 38-3-10-8-15-14-17-14 1-26-1-34-8-2 10-8 14-12 25z" fill="#3b3434" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 55h19v14H38zM63 55h19v14H63zM57 60h6" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="48" cy="62" r="2.6" fill="#2c1b1a"/><circle cx="72" cy="62" r="2.6" fill="#2c1b1a"/><path d="M44 83c5-7 11-7 16-3 5-4 11-4 16 3-6 3-11 3-16 0-5 3-10 3-16 0z" fill="#3b3434" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 91h12" fill="none" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 102l10 10 10-10" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="me-90" viewBox="0 -8 120 138"><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><path d="M60 28C48 32 38 42 36 68c-10-4-14-50 24-50s34 46 24 50c-2-26-12-36-24-40z" fill="#6b4b37" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 60c0-60 68-60 68 0" fill="none" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="19" y="54" width="13" height="22" rx="6" fill="#e98c7d" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="88" y="54" width="13" height="22" rx="6" fill="#e98c7d" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="65" r="9" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="71" cy="65" r="9" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="65" r="2.6" fill="#2c1b1a"/><circle cx="71" cy="65" r="2.6" fill="#2c1b1a"/><path d="M51 84c5 6 13 6 18 0" fill="none" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="me-2000" viewBox="0 -8 120 138"><path d="M28 50L18 84l12-4 2 12 12-6h32l12 6 2-12 12 4-10-34z" fill="#8a5a3c" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 128c2-20 16-28 38-28s36 8 38 28z" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 58c0-22 12-32 28-32s28 10 28 32c0 28-12 42-28 42S32 86 32 58z" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="31" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="89" cy="64" r="6" fill="#f8d9c0" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="42" cy="77" rx="5" ry="3" fill="#f2a59a"/><ellipse cx="78" cy="77" rx="5" ry="3" fill="#f2a59a"/><path d="M28 62c-6-30 10-46 34-46 22 0 36 16 30 46l-9-14-4 12-9-18-6 16-10-14-8 22-8-12z" fill="#8a5a3c" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 68c3-4 9-4 12 0M42 70c3-4 9-4 12 0" fill="none" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 84h20c-2 8-6 10-10 10s-8-2-10-10z" fill="#fff" stroke="#2c1b1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </svg>
-<header>
-  <div class="name"><h1>늙크크 번역기</h1><p>평범한 문장을 넣으면 그 시절 말투로 바꿔 드립니다.</p></div>
-  <svg class="me" id="mehead" aria-hidden="true"><use href="#me-mix"/></svg>
-  <fieldset id="level"><legend>진하기</legend>
-    <label class="opt"><input type="radio" name="level" value="1"><span><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C4 14 2 10 2 7a5 5 0 0 1 10-1.5a5 5 0 0 1 10 1.5c0 3-2 7-10 13z"/></svg>순한맛</span></label>
-    <label class="opt"><input type="radio" name="level" value="2" checked><span><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C4 14 2 10 2 7a5 5 0 0 1 10-1.5a5 5 0 0 1 10 1.5c0 3-2 7-10 13z"/></svg>보통맛</span></label>
-    <label class="opt"><input type="radio" name="level" value="3"><span><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20C4 14 2 10 2 7a5 5 0 0 1 10-1.5a5 5 0 0 1 10 1.5c0 3-2 7-10 13z"/></svg>진한맛</span></label>
-  </fieldset>
-</header>
 <main>
+  <header><h1>늙크크 번역기</h1><p>평범한 문장을 넣으면 그 시절 맛으로 바꿔 드립니다.</p></header>
   <fieldset id="era"><legend>말투</legend>
-    <label class="opt"><input type="radio" name="era" value="mix" checked><span>들뜬 늙크크</span></label>
-    <label class="opt"><input type="radio" name="era" value="80"><span>80년대 아저씨</span></label>
-    <label class="opt"><input type="radio" name="era" value="90"><span>90년대 PC통신</span></label>
-    <label class="opt"><input type="radio" name="era" value="2000"><span>00년대 누리꾼</span></label>
+    <label class="opt"><input type="radio" name="era" value="mix" checked><span><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M3 3l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2v30l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2z" fill="#f49a84" stroke-width="2"/><path d="M3 8h24M3 28h24" stroke-width="1.5"/><circle cx="15" cy="18" r="5" fill="#fff" stroke="none"/></svg><b>들뜬 늙크크</b></span></label>
+    <label class="opt"><input type="radio" name="era" value="80"><span><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M3 3l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2v30l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2z" fill="#f2c25e" stroke-width="2"/><path d="M3 8h24M3 28h24" stroke-width="1.5"/><circle cx="15" cy="18" r="5" fill="#fff" stroke="none"/></svg><b>80년대 아저씨</b></span></label>
+    <label class="opt"><input type="radio" name="era" value="90"><span><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M3 3l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2v30l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2z" fill="#9dbdec" stroke-width="2"/><path d="M3 8h24M3 28h24" stroke-width="1.5"/><circle cx="15" cy="18" r="5" fill="#fff" stroke="none"/></svg><b>90년대 PC통신</b></span></label>
+    <label class="opt"><input type="radio" name="era" value="2000"><span><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M3 3l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2v30l-3 2-3-2-3 2-3-2-3 2-3-2-3 2-3-2z" fill="#a5d19b" stroke-width="2"/><path d="M3 8h24M3 28h24" stroke-width="1.5"/><circle cx="15" cy="18" r="5" fill="#fff" stroke="none"/></svg><b>00년대 누리꾼</b></span></label>
   </fieldset>
-  <div class="box">
-    <section>
-      <div class="top"><h2><label for="src">원래 문장</label></h2><button id="clear" type="button">지우기</button></div>
-      <textarea id="src" maxlength="5000" spellcheck="false" placeholder="바꾸고 싶은 문장을 적어 주세요."></textarea>
-    </section>
-    <section class="memo">
-      <h2 id="tone">들뜬 늙크크 말투</h2>
-      <p id="out" aria-live="polite"></p>
+  <fieldset id="level"><legend>진하기</legend>
+    <label class="opt"><input type="radio" name="level" value="1"><span>순한맛</span></label>
+    <label class="opt"><input type="radio" name="level" value="2" checked><span>보통맛</span></label>
+    <label class="opt"><input type="radio" name="level" value="3"><span>진한맛</span></label>
+  </fieldset>
+  <div class="cols">
+    <div class="side">
+      <section class="label">
+        <div class="top"><h2><label for="src">원래 문장</label></h2><button id="clear" type="button">지우기</button></div>
+        <textarea id="src" maxlength="5000" spellcheck="false" placeholder="바꾸고 싶은 문장을 적어 주세요."></textarea>
+      </section>
+      <div class="examples"><h2>예문으로 해 보기</h2><div class="row" id="examples"></div></div>
       <div class="row actions"><button id="copy" class="main" type="button">복사하기</button><button id="photo" type="button">사진으로 저장</button><button id="again" type="button">다르게 바꾸기</button></div>
       <label class="check"><input type="checkbox" id="withsrc" checked> 사진에 원래 문장도 넣기</label>
-    </section>
-    <svg class="me" id="mebox" aria-hidden="true"><use href="#me-mix"/></svg>
-    <svg class="star s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l5 10 11 1.5-8 8 2 11.5-10-5.5-10 5.5 2-11.5-8-8L15 14z"/></svg><svg class="star s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l5 10 11 1.5-8 8 2 11.5-10-5.5-10 5.5 2-11.5-8-8L15 14z"/></svg>
-  </div>
-  <div class="lower">
-    <div class="examples"><h2>예문으로 해 보기</h2><div class="row" id="examples"></div></div>
-    <div class="notes" id="notes" hidden><h2>바뀐 낱말 풀이</h2><ul></ul></div>
+      <section class="label notes" id="notes" hidden><div class="top"><h2>원재료명 (바뀐 낱말 풀이)</h2></div><ul></ul></section>
+    </div>
+    <div class="shadow"><section class="pack">
+      <div class="front">
+        <div class="brand"><h2><small>추억의 말투 스낵</small><span id="tone">들뜬 늙크크</span></h2><div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon id="burst" points="99.0,50.0 92.2,58.4 95.3,68.8 85.8,73.9 84.6,84.6 73.9,85.8 68.8,95.3 58.4,92.2 50.0,99.0 41.6,92.2 31.2,95.3 26.1,85.8 15.4,84.6 14.2,73.9 4.7,68.8 7.8,58.4 1.0,50.0 7.8,41.6 4.7,31.2 14.2,26.1 15.4,15.4 26.1,14.2 31.2,4.7 41.6,7.8 50.0,1.0 58.4,7.8 68.8,4.7 73.9,14.2 84.6,15.4 85.8,26.1 95.3,31.2 92.2,41.6"/></svg><span id="taste">보통맛</span></div></div>
+        <p id="out" aria-live="polite"></p>
+        <div class="foot"><p>바삭한 옛 말투가<br>듬뿍 들었습니다</p><svg class="me" aria-hidden="true"><use href="#me-mix"/></svg></div>
+      </div>
+    </section></div>
   </div>
 </main>
 <dialog id="sheet" aria-labelledby="sheettitle">
@@ -736,7 +727,8 @@ const Neulk = (() => {
 <script>
 {
   const $ = id => document.getElementById(id), root = document.documentElement;
-  const EX = ['오늘 회사에서 너무 피곤했다. 그래서 집에 오자마자 잤다.', '날씨가 정말 좋습니다. 제가 떡볶이를 살게요.', '그건 너무 치사하다.', '어제 친구와 카페에서 드라마 이야기를 했어요.', '이 집 김치찌개는 정말 맛있다.', '내일 시험이 있어서 공부를 해야 한다.', '안녕하세요. 만나서 반갑습니다.', '주말에 같이 영화 볼까요?', '오늘은 날씨가 너무 춥다.'];
+  // 단추에 보일 짧은 이름과 실제 예문
+  const EX = [['피곤한 퇴근길', '오늘 회사에서 너무 피곤했다. 그래서 집에 오자마자 잤다.'], ['날씨와 떡볶이', '날씨가 정말 좋습니다. 제가 떡볶이를 살게요.'], ['치사한 일', '그건 너무 치사하다.'], ['카페 수다', '어제 친구와 카페에서 드라마 이야기를 했어요.'], ['김치찌개', '이 집 김치찌개는 정말 맛있다.'], ['내일 시험', '내일 시험이 있어서 공부를 해야 한다.'], ['첫인사', '안녕하세요. 만나서 반갑습니다.'], ['주말 영화', '주말에 같이 영화 볼까요?'], ['추운 날', '오늘은 날씨가 너무 춥다.']];
   let seed = 0;
   const get = n => document.querySelector(`input[name=${n}]:checked`).value;
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -755,20 +747,21 @@ const Neulk = (() => {
     root.dataset.era = era; store.set('mood', era); store.set('level', get('level'));
     const empty = !src.trim(), r = Neulk.translate(src, { era, level: get('level'), seed });
     out.className = empty ? 'empty' : r.text.length > 160 ? 'long' : '';
-    $('tone').textContent = document.querySelector('input[name=era]:checked + span').textContent + ' 말투';
-    for (const u of document.querySelectorAll('.me use')) u.setAttribute('href', '#me-' + era);
-    for (const b of $('examples').children) b.setAttribute('aria-pressed', b.textContent === src);
+    const picked = n => document.querySelector(`input[name=${n}]:checked + span`).textContent;
+    $('tone').textContent = picked('era'); $('taste').textContent = picked('level');
+    document.querySelector('.me use').setAttribute('href', '#me-' + era);
+    for (const b of $('examples').children) b.setAttribute('aria-pressed', b.title === src);
     out.replaceChildren(...(empty ? ['여기에 바뀐 문장이 나옵니다.'] : changed(src, r.text)));
     $('copy').disabled = $('photo').disabled = $('again').disabled = empty; $('copy').textContent = '복사하기'; $('photo').textContent = '사진으로 저장';
     $('notes').hidden = !r.notes.length;
     $('notes').querySelector('ul').replaceChildren(...r.notes.map(n => {
       const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('small');
-      b.textContent = n.to; s.textContent = n.why; li.append(n.from + ' → ', b, s); return li;
+      b.textContent = n.to; s.textContent = n.why; const w = document.createElement('span'); w.append(n.from + ' → ', b); li.append(w, s); return li;
     }));
   }
   for (const n of ['era', 'level']) { const el = document.querySelector(`input[name=${n}][value="${store.get(n === 'era' ? 'mood' : n) || ''}"]`); if (el) el.checked = true; $(n).addEventListener('change', render); }
-  $('examples').append(...EX.map(t => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { $('src').value = t; render(); $('src').scrollIntoView({ block: 'center' }); }; return b; }));
-  $('src').value = EX[1] + ' ' + EX[4];
+  $('examples').append(...EX.map(([name, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.title = t; b.onclick = () => { $('src').value = t; render(); $('src').scrollIntoView({ block: 'center' }); }; return b; }));
+  $('src').value = EX[1][1] + ' ' + EX[4][1];
   // 카카오톡에서 "다른 브라우저로 열기"로 넘어온 상태를 되살린다
   const from = new URLSearchParams(location.hash.slice(1));
   if (from.has('text')) {
@@ -788,24 +781,30 @@ const Neulk = (() => {
   // 화면의 캐릭터를 캔버스에 그릴 수 있는 그림으로 바꾼다. 실패하면 캐릭터 없이 저장한다
   async function mascot(era) {
     try {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -14 132 150" width="528" height="600">${$('me-' + era).innerHTML}</svg>`, img = new Image();
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 120 138" width="480" height="552">${$('me-' + era).innerHTML}</svg>`, img = new Image();
       img.src = 'data:image/svg+xml,' + encodeURIComponent(svg); await img.decode(); return img;
     } catch { return null; }
   }
   async function draw() {
     const css = getComputedStyle(root), v = n => css.getPropertyValue(n).trim();
-    const W = 1080, PAD = 64, IN = 52, inner = W - PAD * 2 - IN * 2, src = $('withsrc').checked ? $('src').value.trim() : '';
-    const parts = [...$('out').childNodes].map(n => ({ t: n.textContent, hot: n.nodeName === 'MARK' })), len = $('out').textContent.length;
-    const big = len < 60 ? 84 : len < 140 ? 68 : len < 400 ? 52 : 40, small = Math.min(38, big);
-    const F = { head: `400 96px ${v('--head')}`, src: `400 ${small}px ${v('--body')}`, out: `400 ${big}px ${v('--hand')}`, hot: `700 ${big}px ${v('--hand')}` };
-    const all = '늙크크 번역기' + src + $('out').textContent;
+    const W = 1080, PAD = 64, IN = 56, inner = W - PAD * 2 - IN * 2, src = $('withsrc').checked ? $('src').value.trim() : '';
+    const parts = [...$('out').childNodes].map(n => ({ t: n.textContent, hot: n.nodeName === 'MARK' })), len = $('out').textContent.length, tone = $('tone').textContent, taste = $('taste').textContent;
+    const big = len < 60 ? 78 : len < 140 ? 62 : len < 400 ? 48 : 38, small = Math.min(36, big);
+    const F = { fill: `400 ${big}px "Gothic A1"`, fillBold: `700 ${big}px "Gothic A1"`, head: `400 76px ${v('--head')}`, tone: `400 74px ${v('--head')}`, bold: `700 28px ${v('--body')}`, src: `400 ${small}px ${v('--body')}`, out: `400 ${big}px ${v('--print')}`, taste: `400 40px ${v('--print')}` };
+    const all = '늙크크 번역기 추억의 말투 스낵 바삭한 옛 말투가 듬뿍 들었습니다 원래 문장' + tone + taste + src + $('out').textContent;
     const [me] = await Promise.all([mascot(get('era')), Promise.race([Promise.all(Object.values(F).map(f => document.fonts.load(f, all))).catch(() => {}), new Promise(ok => setTimeout(ok, 4000))])]);
     const cv = document.createElement('canvas'), g = cv.getContext('2d');
 
     // 어절 단위로 줄을 나누고, 한 줄보다 긴 어절만 글자 단위로 자른다
     function wrap(items) {
       const lines = [[]]; let x = 0;
-      const put = (t, font, hot) => { const w = g.measureText(t).width; lines.at(-1).push({ t, x, font, hot }); x += w; };
+      // 인쇄체 글꼴에 없는 글자(뭥 등)는 본문 글꼴의 굵은 글자로 채워 혼자 얇아 보이지 않게 한다
+      const lacks = ch => { if (!/[가-힣]/.test(ch)) return false; g.font = F.out; const w = g.measureText(ch).width; g.font = F.fill; return w === g.measureText(ch).width; };
+      const put = (t, font, hot) => {
+        if (font !== F.out) return add(t, font, hot);
+        for (const run of t.match(/[^가-힣]+|[가-힣]/g) || []) add(run, lacks(run) ? F.fillBold : font, hot);
+      };
+      const add = (t, font, hot) => { g.font = font; const w = g.measureText(t).width; lines.at(-1).push({ t, x, font, hot }); x += w; };
       const br = () => { lines.push([]); x = 0; };
       for (const { t, font, hot } of items) for (const tok of t.split(/(\n|[^\S\n]+)/)) {
         if (!tok) continue;
@@ -818,36 +817,43 @@ const Neulk = (() => {
       }
       return lines;
     }
-    const A = src ? wrap([{ t: src, font: F.src }]) : [], B = wrap(parts.map(p => ({ t: p.t.replace(/\r/g, ''), font: p.hot ? F.hot : F.out, hot: p.hot })));
-    const la = small * 1.65, lb = big * 1.45, ha = A.length ? A.length * la + IN * 1.6 : 0, hb = B.length * lb + IN * 2 + 110, top = PAD + 96 + 56;
-    const H = Math.ceil(top + (ha ? ha + 52 : 0) + hb + PAD + 24), k = Math.min(1, 14000 / H);  // iOS 캔버스 크기 제한
+    const A = src ? wrap([{ t: src, font: F.src }]) : [], B = wrap(parts.map(p => ({ t: p.t.replace(/\r/g, ''), font: F.out, hot: p.hot })));
+    const la = small * 1.6, lb = big * 1.5, BAR = 60, CR = 60, HEAD = 210, FOOT = 250, ha = A.length ? BAR + A.length * la + 56 : 0, hb = CR * 2 + HEAD + B.length * lb + FOOT, top = PAD + 76 + 44;
+    const H = Math.ceil(top + (ha ? ha + 44 : 0) + hb + PAD), k = Math.min(1, 14000 / H);  // iOS 캔버스 크기 제한
     cv.width = Math.round(W * k); cv.height = Math.round(H * k); g.scale(k, k);
     g.fillStyle = v('--bg'); g.fillRect(0, 0, W, H);
-    const shadow = (y, b, c) => { g.shadowOffsetY = y * k; g.shadowBlur = b * k; g.shadowColor = c; }, flat = () => { g.shadowColor = 'transparent'; };
-    const turn = (x, y, deg, f) => { g.save(); g.translate(x, y); g.rotate(deg * Math.PI / 180); f(); g.restore(); };
+    g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = v('--ink');
+    const say = (t, x, y, font, color = v('--ink')) => { g.font = font; g.fillStyle = color; g.fillText(t, x, y); };
     const text = (lines, y, lh) => lines.forEach((ln, i) => {
       const cy = y + lh * (i + .5);
-      g.fillStyle = v('--tab');
-      for (const s of ln) if (s.hot && s.t.trim()) { g.font = s.font; const w = g.measureText(s.t).width; g.beginPath(); g.roundRect ? g.roundRect(PAD + IN + s.x - 5, cy - big * .58, w + 10, big * 1.16, 8) : g.rect(PAD + IN + s.x - 5, cy - big * .58, w + 10, big * 1.16); g.fill(); }
-      g.fillStyle = v('--ink');
-      for (const s of ln) { g.font = s.font; g.fillText(s.t, PAD + IN + s.x, cy); }
+      g.fillStyle = '#fff';
+      for (const s of ln) if (s.hot && s.t.trim()) { g.font = s.font; const w = g.measureText(s.t).width; g.beginPath(); g.roundRect ? g.roundRect(PAD + IN + s.x - 7, cy - big * .62, w + 14, big * 1.2, 10) : g.rect(PAD + IN + s.x - 7, cy - big * .62, w + 14, big * 1.2); g.fill(); }
+      for (const s of ln) say(s.t, PAD + IN + s.x, cy, s.font);
     });
-    g.textBaseline = 'middle'; g.lineJoin = 'round';
-    turn(PAD, PAD + 56, -2, () => { g.font = F.head; g.lineWidth = 18; g.strokeStyle = '#fff'; shadow(5, 6, '#3d334640'); g.strokeText('늙크크 번역기', 8, 0); flat(); g.fillStyle = v('--ink'); g.fillText('늙크크 번역기', 8, 0); });
+    say('늙크크 번역기', PAD, PAD + 40, F.head);
     let y = top;
     if (ha) {
-      // 모눈종이
-      shadow(8, 20, '#6e561e40'); g.fillStyle = v('--paper'); g.fillRect(PAD, y, W - PAD * 2, ha); flat();
-      g.fillStyle = v('--grid');
-      for (let x = PAD + 34; x < W - PAD; x += 34) g.fillRect(x, y, 2, ha);
-      for (let gy = y + 34; gy < y + ha; gy += 34) g.fillRect(PAD, gy, W - PAD * 2, 2);
-      text(A, y + IN * .8, la); y += ha + 52;
+      g.fillStyle = '#fff'; g.fillRect(PAD, y, W - PAD * 2, ha); g.lineWidth = 4; g.strokeRect(PAD, y, W - PAD * 2, ha);
+      g.fillStyle = v('--ink'); g.fillRect(PAD, y, W - PAD * 2, BAR); say('원래 문장', PAD + 28, y + BAR / 2, F.bold, '#fff');
+      text(A, y + BAR + 28, la); y += ha + 44;
     }
-    // 테이프로 붙인 메모지. 긴 메모지는 조금만 기울여 화면 밖으로 나가지 않게 한다
-    turn(W / 2, y + hb / 2, -Math.min(1, 900 / hb), () => { shadow(8, 20, '#3d334640'); g.fillStyle = v('--memo'); g.fillRect(PAD - W / 2, -hb / 2, W - PAD * 2, hb); flat(); });
-    turn(W / 2, y, -3, () => { for (let x = -90; x < 90; x += 28) { g.fillStyle = v('--tab'); g.fillRect(x, -24, 16, 48); g.fillStyle = '#ffffffb3'; g.fillRect(x + 16, -24, 12, 48); } });
-    text(B, y + IN + 10, lb);
-    if (me) turn(W - PAD - 96, H - 148, 6, () => { shadow(6, 6, '#3d334640'); g.drawImage(me, -101, -115, 202, 230); flat(); });
+    // 톱니로 자른 봉지와 접힌 자국
+    const N = 34, step = (W - PAD * 2) / N / 2, R = W - PAD;
+    g.save(); g.beginPath();
+    for (let i = 0; i <= N * 2; i++) g.lineTo(PAD + i * step, y + (i % 2 ? 0 : 14));
+    for (let i = N * 2; i >= 0; i--) g.lineTo(PAD + i * step, y + hb - (i % 2 ? 0 : 14));
+    g.closePath(); g.shadowOffsetY = 14 * k; g.shadowBlur = 24 * k; g.shadowColor = '#2c1b1a40'; g.fillStyle = v('--pack'); g.fill(); g.shadowColor = 'transparent';
+    g.clip(); g.fillStyle = v('--crimp');
+    for (let x = PAD + 6; x < R; x += 16) { g.fillRect(x, y, 5, CR); g.fillRect(x, y + hb - CR, 5, CR); }
+    g.restore();
+    say('추억의 말투 스낵', PAD + IN, y + CR + 62, F.bold); say(tone, PAD + IN, y + CR + 122, F.tone);
+    g.save(); g.translate(R - IN - 78, y + CR + 104); g.rotate(9 * Math.PI / 180);
+    g.beginPath(); for (const p of $('burst').getAttribute('points').split(' ')) { const [a, b] = p.split(','); g.lineTo((a - 50) * 1.7, (b - 50) * 1.7); }
+    g.closePath(); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 4; g.stroke(); g.textAlign = 'center'; say(taste, 0, 2, F.taste); g.restore();
+    text(B, y + CR + HEAD, lb);
+    const foot = y + hb - CR;
+    say('바삭한 옛 말투가', PAD + IN, foot - 112, F.bold); say('듬뿍 들었습니다', PAD + IN, foot - 70, F.bold);
+    if (me) g.drawImage(me, R - IN - 200, foot - 228, 200, 230);
     return cv;
   }
   let file = null;
