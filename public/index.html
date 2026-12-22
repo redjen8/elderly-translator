@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>늙크크 번역기</title>
-<meta name="description" content="평범한 한국어 문장을 1980~90년대 말투로 바꿔 주는 번역기. 입력한 글은 브라우저 밖으로 나가지 않습니다.">
+<meta name="description" content="평범한 한국어 문장을 1980~2000년대 말투로 바꿔 주는 번역기. 입력한 글은 브라우저 밖으로 나가지 않습니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="늙크크 번역기">
 <meta property="og:title" content="늙크크 번역기">
@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#ff5fa2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a1fb0'/><path d='M7 8h17v5H12v3h11v5H12v6H7z' fill='%23ffe14a'/></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Yeon+Sung&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Nanum+Gothic+Coding:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Yeon+Sung&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0a1fb0;--ink:#fff;--soft:#c9d3ff;--panel:#06137a;--line:#8fa2ff;--hot:#ffe14a;--hotink:#06137a;--mark:#ffe14a;
 --body:"Nanum Gothic Coding","D2Coding",monospace;--head:"Nanum Gothic Coding",monospace;--radius:0}
@@ -27,6 +27,8 @@
 --body:"Noto Sans KR",sans-serif;--head:"Black Han Sans",sans-serif;--radius:14px}
 :root[data-era="80"]{color-scheme:light;--bg:#f2b632;--ink:#2b1408;--soft:#5b3312;--panel:#fff6dc;--line:#2b1408;--hot:#c4261d;--hotink:#fff;--mark:#b01c14;
 --body:"Noto Sans KR",sans-serif;--head:"Yeon Sung","Black Han Sans",sans-serif;--radius:14px}
+:root[data-era="2000"]{color-scheme:light;--bg:#a9defa;--ink:#10293d;--soft:#234a66;--panel:#fff;--line:#1c5f8d;--hot:#c2410c;--hotink:#fff;--mark:#c2410c;
+--body:"Noto Sans KR",sans-serif;--head:"Jua","Black Han Sans",sans-serif;--radius:14px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
 main,header,footer{max-width:1120px;margin:auto;padding:0 max(16px,3vw,env(safe-area-inset-right)) 0 max(16px,3vw,env(safe-area-inset-left))}
@@ -71,8 +73,9 @@ header{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:10px;gap
 header>div,fieldset{width:100%}
 h1{font-size:30px}
 header p{margin-top:4px;font-size:14px;line-height:1.45}
-/* 말투와 진하기는 한 줄을 셋으로 나눠 엄지로 고르기 쉽게 한다 */
+/* 말투는 넷, 진하기는 셋으로 한 줄을 나눠 엄지로 고르기 쉽게 한다 */
 fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#era{grid-template-columns:repeat(4,minmax(0,1fr))}
 legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 label.opt span{width:100%;min-height:46px;justify-content:center;padding:4px;text-align:center;font-size:15px;line-height:1.25}
 main{display:flex;flex-direction:column}
@@ -115,6 +118,7 @@ dialog button.main,#outside{flex-basis:100%}
     <label class="opt"><input type="radio" name="era" value="mix" checked><span>들뜬 늙크크</span></label>
     <label class="opt"><input type="radio" name="era" value="80"><span>80년대 아저씨</span></label>
     <label class="opt"><input type="radio" name="era" value="90"><span>90년대 PC통신</span></label>
+    <label class="opt"><input type="radio" name="era" value="2000"><span>00년대 누리꾼</span></label>
   </fieldset>
 </header>
 <main>
@@ -418,8 +422,23 @@ const Neulk = (() => {
     return pick(c);
   }
 
+  // 2000년대 하삼체. 음슴체와 새오체는 2010년대 말투라 쓰지 않는다
+  function samEnding(p, lv, pick, { q, b, sad }) {
+    if (p.kind === 'tail') {
+      const go = lv > 1 && !WH.test(b) && /^(합시다|자|까요|까)$/.test(p.tag) && (/^(합시다|자)$/.test(p.tag) || /같이|함께|우리/.test(b));
+      return p.cut + (q ? '?' : '~') + (go ? (q ? ' 고고씽~?' : ' 고고씽~') : '');
+    }
+    if (p.kind === 'req') { const s = dropL(eu(p.s)); return pick([s + '삼~', s + '셈~']); }
+    const sam = (p.pos === 'c' ? plain(p).slice(0, -1) : p.s) + '삼';
+    if (p.kind === 'ask') return sam + '?';
+    const c = [sam + '~', sam];
+    if (lv > 1 && !THANKS.test(p.s) && !/겠$/.test(p.s)) c.push(quote(p) + '오~');
+    return sad ? pick(c).replace(/~$/, '') : pick(c);
+  }
+
   function ending(p, era, lv, pick, ctx) {
     if (era === 'mix') return mixEnding(p, lv, pick, ctx);
+    if (era === 2000) return samEnding(p, lv, pick, ctx);
     const { grief, me } = ctx, t = lv === 1 ? '' : '~';
     if (p.kind === 'tail') {
       const b = p.cut, cut = n => b.slice(0, -n);
@@ -519,6 +538,9 @@ const Neulk = (() => {
     [90, 1, '최고', '짱', '최고라는 뜻의 90년대 말'], [90, 1, '남자친구|남자 친구', '남친', 'PC통신 줄임말'], [90, 1, '여자친구|여자 친구', '여친', 'PC통신 줄임말'], [90, 1, '아르바이트', '알바', 'PC통신 줄임말'],
     [90, 2, '게임', '겜', 'PC통신 줄임말'], [90, 2, '시험', '셤', 'PC통신 줄임말'], [90, 2, '메일|이메일', '멜', 'PC통신 줄임말'], [90, 1, '선생님', '샘', 'PC통신 줄임말'], [90, 2, '친구', '칭구', '소리 나는 대로 쓰기'],
     [90, 1, '고등학생', '고딩', '90년대 청소년 말'], [90, 1, '중학생', '중딩', '90년대 청소년 말'], [90, 1, '대학생', '대딩', 'PC통신에서 나온 말'], [90, 1, '초등학생', '초딩', 'PC통신에서 나온 말'],
+    [2000, 1, '최고', '킹왕짱', 'king, 왕, 짱을 겹친 말. 2007년 인기 신조어'], [2000, 1, '초등학생', '초딩', '초등학생을 줄인 인터넷 말'], [2000, 1, '맨얼굴|민낯', '쌩얼', '화장하지 않은 얼굴. 2006년 신조어'],
+    [2000, 1, 'PC방|피시방', '피방', 'PC방을 줄인 말'], [2000, 1, '출석 체크|출석체크', '출첵', '출석 체크를 줄인 말'], [2000, 1, '강력 추천', '강추', '강력 추천을 줄인 말'], [2000, 1, '신상품', '신상', '새로 나온 상품. 2008년 예능에서 유행'],
+    [2000, 2, '포토샵', '뽀샵', '포토샵을 귀엽게 부르던 말'], [2000, 2, '누나', '눈화', '2008년에 유행한 글자 장난'], [2000, 2, '오빠', '옵하', '2008년에 유행한 글자 장난'],
   ];
   for (const x of NOUN.slice()) if (/^(텔레비전|남자친구|여자친구|아르바이트|고등학생|중학생|대학생|초등학생|시험|게임|선글라스|재킷|트레이닝복)/.test(x[2])) NOUN.push(['mix', ...x.slice(1)]);
   NOUN.push(['mix', 1, '최고', '캡짱', '"캡"과 "짱"을 겹친 90년대 말'], ['mix', 1, '이득', '개꿀', '힘들이지 않고 얻은 이득. 2010년대 말'], ['mix', 1, '광고', '선전', '광고를 부르던 말'], ['mix', 2, '난리', '난리 부르스', '난리를 과장한 말']);
@@ -528,15 +550,23 @@ const Neulk = (() => {
     [['치사하', '비겁하', '야비하'], '치사빤스 왕빤스 타잔빤스', '치사하다를 늘린 아이들 말장난'],
     [['뻔하'], '안 봐도 비디오', '보지 않아도 뻔하다는 말'], [['놀랍'], '놀랄 노 자', '몹시 놀랍다는 말'],
     [['어이없', '어이가 없', '황당하', '기가 막히'], '웃기는 짬뽕', '어이없다는 말'], [['신나', '기쁘'], '앗싸라비아 콜롬비아', '신날 때 외치던 말'],
-  ].map(([stems, to, why]) => [stems.map(s => {
+  ].map(feel);
+  const FEEL00 = [
+    [['난감하', '곤란하', '당황스럽'], '대략 난감', '몹시 난처하다는 2000년대 말'], [['안타깝', '안쓰럽', '불쌍하', '슬프'], '안습', '"안구에 습기 차다"를 줄인 말. 2006년 신조어'],
+    [['흐뭇하'], '므흣', '흐뭇하다는 2006년 신조어'], [['소중하'], '완소', '"완전 소중"을 줄인 말. 2006년 신조어'], [['멋있', '멋지'], '간지', '멋있다는 뜻으로 쓰던 속어'],
+    [['황당하', '어이없', '어이가 없'], '황당한 시추에이션', '2005년 시트콤 유행어'],
+  ].map(feel);
+  function feel([stems, to, why]) { return [stems.map(s => {
     const h = hae(s), now = [s + '다', h, h + '요', jong(s) ? s + '습니다' : setJ(s, J.ㅂ) + '니다', jong(s) ? s + '네요' : setJ(s, J.ㄴ) + '다', s + '네', s + '네요'].join('|'), was = setJ(h, J.ㅆ);
     return [s, new RegExp(`(^|\\s)(?:(${now})|${was}(?:다|어|어요|습니다|네|네요))$`)];
-  }), to, why]);
+  }), to, why]; }
   const ADV = [
     ['mix', 1, '정말|진짜|정말로|진짜로', '레알', '스페인어 real에서 온 2010년대 말'], ['mix', 3, '매우|아주|굉장히|엄청|몹시', '울트라 캡숑', '아주, 최고로. 90년대 말'], ['mix', 1, '매우|아주|너무|굉장히|엄청|몹시', '완전', '아주 많이'],
     [80, 1, '매우|아주|너무|굉장히|엄청|몹시', '무진장', '아주 많이'], [80, 2, '정말|진짜', '증말', '정말의 입말'], [80, 2, '하지만|그러나', '허나', '하지만의 예스러운 말'], [80, 2, '그런데|근데', '헌데', '그런데의 예스러운 말'], [80, 2, '항상|언제나|늘', '항시', '항상의 예스러운 말'],
     [90, 2, '매우|아주|굉장히|엄청|몹시', '캡', '아주, 최고로'], [90, 1, '매우|아주|굉장히|엄청|몹시', '무지', '아주 많이'], [90, 1, '너무', '넘', 'PC통신 줄임말'], [90, 1, '그냥', '걍', 'PC통신 줄임말'], [90, 1, '처음', '첨', 'PC통신 줄임말'], [90, 1, '드디어', '드뎌', 'PC통신 줄임말'],
     [90, 1, '그리고', '글구', 'PC통신 줄임말'], [90, 1, '그런데', '근데', '그런데의 줄임말'], [90, 1, '물론', '당근', '"당연"을 재미있게 바꾼 말'], [90, 3, '빨리', '8282', '삐삐로 "빨리빨리"를 뜻한 숫자'], [90, 2, '정말|진짜', '진짜루', '소리 나는 대로 쓰기'],
+    [2000, 1, '너무|매우|아주|굉장히|엄청|몹시|완전', '오나전', '"완전"을 잘못 친 오타가 굳은 말'], [2000, 1, '그리고', '글구', '그리고의 줄임말'], [2000, 1, '드디어', '드뎌', '드디어의 줄임말'], [2000, 1, '그냥', '걍', '그냥의 줄임말'],
+    [2000, 2, '이렇게', '일케', '이렇게의 줄임말'], [2000, 2, '조금', '초큼', '2008년에 유행한 글자 장난'], [2000, 2, '솔직히 말해서|솔직히', '솔까말', '"솔직히 까놓고 말해서"를 줄인 말'],
   ];
   // 문장 전체가 굳은 인사나 대꾸일 때
   const WHOLE = [
@@ -549,6 +579,9 @@ const Neulk = (() => {
     [90, /^안녕하(세요|십니까)$/, ['안냐세여~', '안냐세여~ ^^'], 'PC통신 인사말'], [90, /^안녕$/, ['하이루~', '하이룽~'], 'PC통신 인사말'], [90, /^(만나서 )?(반갑습니다|반가워요|반가워|반갑다)$/, ['방가방가~', '방가방가^^'], '"반갑다"를 줄인 PC통신 인사말'],
     [90, /^어서 ?(오세요|와요|와|오십시오)$/, ['어솨여~'], '"어서 와요"를 줄인 말'], [90, /^(당연하지|당연해|당연하다|물론이지|물론이다)$/, ['당근이쥐~', '당근이지~'], '"당연하지"를 재미있게 바꾼 말'], [90, /^(당연하죠|당연해요|당연합니다|물론이죠|물론입니다)$/, ['당근이져~', '당근임다~'], '"당연하지"를 재미있게 바꾼 말'],
     [90, /^축하(해|해요|합니다|한다|드려요|드립니다)$/, ['추카추카~'], 'PC통신 축하 인사'], [90, /^그럼 이만$/, ['그럼 20000~'], '숫자 20000을 "이만"으로 읽은 작별 인사'], [90, /^다음에 (봐요|봐|보자|봅시다|뵙겠습니다|만나요)$/, ['담에 바여~'], 'PC통신 작별 인사'],
+    [2000, /^안녕(하세요|하십니까)?$/, ['하이루~', '안녕하삼~'], '인터넷 인사말'], [2000, /^(만나서 )?(반갑습니다|반가워요|반가워|반갑다)$/, ['반갑삼~', '방가~'], '인터넷 인사말'], [2000, /^(네|예|응)$/, ['ㅇㅇ'], '"응"의 첫소리만 쓴 말'],
+    [2000, /^(정말 |진짜 )?(감사합니다|감사해요|고맙습니다|고마워요|고마워|고맙다)$/, ['ㄱㅅㄱㅅ', '감사하삼~'], '"감사"의 첫소리만 쓴 말'], [2000, /^(정말 |진짜 )?축하(해|해요|합니다|한다|드려요|드립니다)$/, ['ㅊㅋㅊㅋ', '축하하삼~'], '"축하"의 첫소리만 쓴 말'],
+    [2000, /^((정말|진짜|아주|너무) )?(좋다|좋아|좋아요|좋습니다|좋네|좋네요)$/, ['우왕ㅋ굳ㅋ'], '아주 좋다는 감탄사. 2007년 인기 신조어 1위'],
     [80, /^안녕하세요$/, ['안녕하십니까~'], '격식을 차린 인사'],
     [80, /^(뻔하다|뻔해|뻔하지)$/, ['안 봐도 비디오지~'], '보지 않아도 뻔하다는 말'], [80, /^(뻔해요|뻔합니다|뻔하죠)$/, ['안 봐도 비디오지요~'], '보지 않아도 뻔하다는 말'],
     [80, /^(최고다|최고야)$/, ['따봉이구먼~', '따봉이야, 따봉!'], '포르투갈어로 "아주 좋다". 1989년 무렵 주스 광고로 유행'],
@@ -575,17 +608,29 @@ const Neulk = (() => {
 
     for (const [e, re, out, why] of WHOLE) if (e === era && re.test(b) && (!q || /^안녕하/.test(b))) { const t = pick(out); note(b, t.replace(/[~^!\s]+$/, ''), why); return pre + t + post; }
 
+    const swap = list => {
+      for (const [stems, to, why] of list) for (const [stem, re] of stems) if (re.test(b)) {
+        note(plain(verb(stem)), to, why);
+        b = b.replace(re, (_, s, now) => s + to + (now ? ida(to) + '다' : jong(to) ? '이었다' : '였다'));
+        return;
+      }
+    };
     if (era === 'mix') {
       if (grief) return raw;
       b = b.replace(/(^|\s)저(는|도|를|한테|에게|만)(?=\s)/g, '$1나$2').replace(/(^|\s)제(가)?(?=\s)/g, '$1내$2').replace(/(^|\s)저희(?=[는가도를의\s])/g, '$1우리');
       const buy = b.match(/^((?:.*\s)?내가\s(?!.*(?:에서|에|서)\s).*?)살게요?$/);
       if (buy && !q) { note('살게', '쏜다', '한턱낸다는 말'); return pre + (lv > 1 ? '좋아 기분이다! ' : '') + buy[1] + '쏜다!' + (lv > 2 ? ' 오예~!' : '') + post; }
       b = b.replace(/(^|\s)(?:정말|진짜|너무|매우|아주|굉장히|엄청) 좋(다|아|아요|습니다|네|네요|(았(?:다|어|어요|습니다|네요)))$/, (_, s, t, past) => { note('정말 좋다', '완전 캡짱이다', '"캡"과 "짱"을 겹친 90년대 말'); return s + '완전 캡짱' + (past ? '이었다' : '이다'); });
-      feel: for (const [stems, to, why] of FEEL) for (const [stem, re] of stems) if (re.test(b)) {
-        note(plain(verb(stem)), to, why);
-        b = b.replace(re, (_, s, now) => s + to + (now ? ida(to) + '다' : jong(to) ? '이었다' : '였다'));
-        break feel;
-      }
+      swap(FEEL);
+    }
+
+    if (era === 2000) {
+      if (grief) return raw;
+      const what = q && b.match(/^(.*?)(뭐야|뭐예요|뭐에요|뭡니까|뭐냐|뭐지)$/);
+      if (what && /^$|\s$/.test(what[1])) { note(what[2], '뭥미', '"뭐임"을 잘못 친 오타가 굳은 말'); return pre + what[1] + '뭥미?' + post; }
+      b = b.replace(/(^|\s)열심히 공부(?:를 )?(?=하|했|해|한|할|합)/, (_, s) => { note('열심히 공부', '열공', '열심히 공부한다는 말'); return s + '열공'; });
+      b = b.replace(/(^|\s)(정말|진짜) (?=맛있|멋있|멋지|재미있|재밌|좋|예쁘|예뻐|웃기|시원하)/, (_, s, w) => { note(w, '지대', '"제대로"를 줄인 말'); return s + '지대 '; });
+      swap(FEEL00);
     }
 
     if (!grief) {
@@ -603,7 +648,7 @@ const Neulk = (() => {
     const p = parse(b, q);
     let out;
     if (p) {
-      out = ending(p, era, lv, pick, { grief, me, q, b });
+      out = ending(p, era, lv, pick, { grief, me, q, b, sad });
       if (q && !/\?$/.test(out)) out += '?';
       if (!q && /!/.test(punct) && !/!$/.test(out)) out = out.replace(/~$/, '') + '!';
       if (!q && /…|\.\./.test(punct)) out = out.replace(/[~.!]+$/, '') + '...';
@@ -616,6 +661,14 @@ const Neulk = (() => {
       if (p && p.kind === 'say' && !greeting) {
         if (!state.lead && !/^\S{1,4},|^그/.test(b) && chance(rate) && (good || sad || !NEG.test(m[2]))) { out = pick(good ? ['이야~ ', '캬~ ', /앗싸/.test(out) ? '우와~ ' : '앗싸~ '] : sad ? ['아이고~ ', '에구구~ '] : ['야, ', '있잖냐, ', '어디 보자~ ']) + out; state.lead = true; }
         else { state.lead = false; if (good && chance(rate)) out += pick([' 오예~!', ' ^^', ' 얼씨구~!']); }
+      }
+    } else if (era === 2000) {
+      if (lv > 2 && p && p.pos === 'a') out = out.replace(/오나전 (?=\S+$)/, () => { note('너무', '캐-', '아주, 많이. 형용사 앞에 붙이던 말'); return '캐'; });
+      if (p && p.kind === 'say' && !greeting && chance([0, 0, 60, 90][lv])) {
+        const wow = /무섭|무서|놀라|놀랐|놀랍|충격|춥|추워|추웠|비싸|비쌌/.test(m[2]), neg = NEG.test(m[2]) || /아니|입원|수술|사고|병원|응급|해고|이혼|파산|불합격|탈락|불이 났/.test(m[2]);
+        const low = sad || /안타깝|안타까|안쓰러|안쓰럽|불쌍/.test(m[2]), good = GOOD.test(m[2]) && !low && !neg;
+        const add = wow ? [' ㄷㄷㄷ', ' ㅎㄷㄷ'] : low ? [' OTL', ' ㅠㅠ'] : good ? [' 우왕ㅋ굳ㅋ', ' ^^', ' ㅋㅋ'] : neg ? [] : [' ㅋㅋ', ' ㅋㅋㅋ'];
+        if (add.length) out = out.replace(/[~.]$/, '') + pick(add);
       }
     } else if (!grief && p) {
       const rate = [0, 0, 45, 85][lv];
@@ -642,7 +695,7 @@ const Neulk = (() => {
 <script>
 {
   const $ = id => document.getElementById(id), root = document.documentElement;
-  const EX = ['오늘 회사에서 너무 피곤했다. 그래서 집에 오자마자 잤다.', '날씨가 정말 좋습니다. 제가 떡볶이를 살게요.', '그건 너무 치사하다.', '어제 친구와 카페에서 드라마 이야기를 했어요.', '이 집 김치찌개는 정말 맛있다.', '내일 시험이 있어서 공부를 해야 한다.', '안녕하세요. 만나서 반갑습니다.', '주말에 같이 영화 볼까요?'];
+  const EX = ['오늘 회사에서 너무 피곤했다. 그래서 집에 오자마자 잤다.', '날씨가 정말 좋습니다. 제가 떡볶이를 살게요.', '그건 너무 치사하다.', '어제 친구와 카페에서 드라마 이야기를 했어요.', '이 집 김치찌개는 정말 맛있다.', '내일 시험이 있어서 공부를 해야 한다.', '안녕하세요. 만나서 반갑습니다.', '주말에 같이 영화 볼까요?', '오늘은 날씨가 너무 춥다.'];
   let seed = 0;
   const get = n => document.querySelector(`input[name=${n}]:checked`).value;
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };

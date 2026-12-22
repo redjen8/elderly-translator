@@ -2,7 +2,7 @@
 
 https://elderly-translator.redjen.app
 
-평범한 한국어 문장을 1980~90년대 말투로 바꿔 주는 웹앱입니다. 서버가 없고, 입력한 글은 브라우저 밖으로 나가지 않습니다.
+평범한 한국어 문장을 1980~2000년대 말투로 바꿔 주는 웹앱입니다. 서버가 없고, 입력한 글은 브라우저 밖으로 나가지 않습니다.
 
 - `public/index.html`: 앱 전체(화면, 변환 엔진)
 - `public/og.png`: 공유 썸네일. 원본은 `tools/og.html`
@@ -24,11 +24,12 @@ https://elderly-translator.redjen.app
 이미 있는 Worker에 저장소를 연결했다면 다음 푸시부터 빌드가 시작됩니다.
 정적 파일 요청은 [무료이고 횟수 제한이 없습니다](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
 
-## 말투 세 가지
+## 말투 네 가지
 
 - **들뜬 늙크크** (기본값): 철 지난 유행어와 2010년대 신조어를 섞은 들뜬 반말. 높임말도 반말로 바꿉니다.
 - **80년대 아저씨**: -구먼, -단 말이지. 높임 여부를 지킵니다.
 - **90년대 PC통신**: -슴다, -네여, 이모티콘.
+- **00년대 누리꾼**: -삼, -셈, -다오와 오나전, 킹왕짱, 뭥미. 높임말과 반말을 가리지 않고 하삼체로 바꿉니다.
 
 ## 변환 방식
 
@@ -45,4 +46,14 @@ https://elderly-translator.redjen.app
 - 요즘 말하는 늙크크 말투: [엘르](https://www.elle.co.kr/article/1913071), [경향신문](https://www.khan.co.kr/article/202609231203001), [옛 표현 모음](https://tali.kr/vintage-chat-slang)
 - 80년대 말끝(-구먼, -단 말이지, -다 이거야)과 추임새는 문헌 목록이 아니라 일반적인 구어 지식을 바탕으로 골랐습니다.
 
-'뭥미', '킹왕짱', 'OTL', '-하삼'은 2000년대 표현이라 넣지 않았습니다. '레알', '개꿀', '핵사이다' 같은 2010년대 말은 들뜬 늙크크에만 씁니다.
+### 00년대 누리꾼
+
+당시에 나온 기사로 쓰인 때를 확인한 말만 넣었습니다.
+
+- 2005년: [주간경향](https://weekly.khan.co.kr/article/10452) (-삼, -셈, -다오, 오나전, 지대, OTL, 출첵, 피방), [서울신문](https://m.seoul.co.kr/news/2005/12/29/20051229325001) (-하삼, 황당한 시추에이션)
+- 2006년: [서울신문](https://m.seoul.co.kr/news/plan/2006/02/22/20060222026004) (하이루, 방가, ㅊㅋ, 강추, 열공, 드뎌, 글구), [한국교육신문](https://hangyo.com/mobile/article.html?no=51451) (안녕하삼, 반갑삼), [한림학보](http://news.hallym.ac.kr/news/articleView.html?idxno=4255) (ㄷㄷㄷ), [생글생글](https://sgsg.hankyung.com/article/2006112071111) (ㅇㅇ, ㄱㅅㄱㅅ, 일케, 캐-, 간지), [스포츠경향](https://sports.khan.co.kr/article/200612182134163) (안습, 완소, 므흣, 쌩얼)
+- 2007년: [경향신문](https://www.khan.co.kr/article/200712071112181) (우왕ㅋ굳ㅋ, 킹왕짱, 고고씽)
+- 2008년: [매일신문](https://www.imaeil.com/page/view/2008020209470205028) (대략 난감), [연세춘추](http://chunchu.yonsei.ac.kr/news/articleView.html?idxno=11732) (뭥미), [시사저널](https://www.sisajournal.com/news/articleView.html?idxno=124464) (솔까말), [서울신문](https://m.seoul.co.kr/news/2008/12/26/20081226500017) (눈화, 옵하, 초큼), [전북일보](https://www.jjan.kr/article/20081214292565) (신상)
+- 2009년: [미주중앙일보](https://www.koreadaily.com/article/876852) (ㅎㄷㄷ, 걍)
+
+'ㄹㅇ', '레전드', '개-'처럼 시기를 확인하지 못했거나 2010년대에 퍼진 말, 2010년대 말투인 음슴체는 넣지 않았습니다. '초딩'은 90년대에 나와 2000년대에도 쓰인 말입니다. '레알', '개꿀', '핵사이다' 같은 2010년대 말은 들뜬 늙크크에만 씁니다.
