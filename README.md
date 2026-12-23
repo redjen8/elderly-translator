@@ -4,21 +4,39 @@ https://elderly-translator.redjen.app
 
 평범한 한국어 문장을 1980~2000년대 말투로 바꿔 주는 웹앱입니다. 서버가 없고, 입력한 글은 브라우저 밖으로 나가지 않습니다.
 
-- `public/index.html`: 앱 전체(화면, 변환 엔진)
+Svelte 5, Vite, TypeScript로 만들었습니다.
+
+- `index.html`: 제목, 공유 정보, 글꼴
+- `src/App.svelte`: 화면 배치와 상태
+- `src/lib/components/`: 말투와 진하기 선택, 원래 문장, 결과, 예문, 낱말 풀이, 사진 저장 화면
+- `src/lib/engine/`: 변환 엔진. 화면과 무관한 순수 함수
+  - `vocab.ts`: 바꿀 낱말과 인사말. 새 표현은 대부분 여기에 넣습니다
+  - `stems.ts`, `parse.ts`, `endings.ts`: 어간 활용, 문장 끝 분석, 말끝 붙이기
+  - `patterns.ts`, `translate.ts`: 문장 분위기 판단, 전체 흐름과 추임새
+- `src/lib/photo.ts`: 결과를 사진으로 그리기
+- `src/app.css`: 말투별 색과 글꼴, 공통 모양
 - `public/og.png`: 공유 썸네일. 원본은 `tools/og.html`
-- `test/engine.test.mjs`: 변환 규칙 검사 (`npm test`)
+- `test/engine.test.ts`: 변환 규칙 검사
 - `wrangler.jsonc`: Cloudflare Workers 정적 배포 설정
 
 ## 로컬 실행
 
-`public/index.html`을 브라우저로 열면 됩니다. 설치할 것은 없습니다.
+Node.js 22.18 이상이 필요합니다.
+
+```sh
+npm install
+npm run dev     # 개발 서버
+npm test        # 변환 규칙 검사
+npm run check   # 타입 검사
+npm run build   # dist/에 배포용 파일 만들기
+```
 
 ## 자동 배포 연결 (처음 한 번)
 
 1. Cloudflare 대시보드의 **Workers & Pages**에서 **Create application**을 누릅니다.
 2. **GitHub**을 고르고 이 저장소를 선택합니다.
 3. Worker 이름을 `elderly-translator`로 둡니다. `wrangler.jsonc`의 `name`과 다르면 빌드가 실패합니다.
-4. 빌드 명령은 비우고, 배포 명령은 `npx wrangler deploy`로 두고 **Save and Deploy**를 누릅니다.
+4. 빌드 명령은 비우고, 배포 명령은 `npx wrangler deploy`로 두고 **Save and Deploy**를 누릅니다. 빌드는 `wrangler.jsonc`의 `build` 설정에 따라 wrangler가 배포 직전에 실행합니다.
 
 그다음부터는 기본 브랜치인 `master`에 푸시할 때마다 배포됩니다. Worker의 **Settings > Builds**에서 운영 브랜치가 `master`인지 확인하세요.
 이미 있는 Worker에 저장소를 연결했다면 다음 푸시부터 빌드가 시작됩니다.
