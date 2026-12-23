@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { another, translate, type EraId } from '../src/lib/engine/index.ts';
 
 type EraArg = EraId | 80 | 90 | 2000;
@@ -171,7 +172,11 @@ test('"다르게 바꾸기"는 다른 결과를 낸다', () => {
   assert.equal(another('할아버지가 위독하세요.', { era: 'mix', level: 2 }), null);
 });
 
-test('유산은 뜻에 따라 가린다', () => {
-  for (const s of ['유산을 했어.', '지난달에 유산했어.', '변화유산을 했어.']) assert.equal(translate(s, { era: 'mix' }).text, s);
-  for (const s of ['세계유산을 봤어요.', '자연유산을 봤어요.', '유산균을 먹었어요.']) none(s, 'mix', /어요/);
+test('오래된 Safari가 읽지 못하는 정규식을 쓰지 않는다', () => {
+  const dir = new URL('../src/lib/', import.meta.url);
+  const files = readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter(f => /\.(ts|svelte)$/.test(f));
+  assert.ok(files.length > 10);
+  for (const f of files) assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8').replace(/^\s*\/\/.*$/gm, ''), /\(\?<[!=]/, f);
+  for (const s of ['세계유산을 봤어요.', '자연유산을 봤어요.', '유산균을 먹었어요.']) none(s, 'mix', /요\.$/);
+  for (const s of ['유산했어요.', '아이를 유산했어요.', '전화 유산 소식을 들었어요.']) all(s, 'mix', /요\.$/);
 });
