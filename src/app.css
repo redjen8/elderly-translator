@@ -1,0 +1,31 @@
+/* 여러 컴포넌트가 함께 쓰는 색, 글꼴, 기본 요소. 한 곳에서만 쓰는 모양은 그 컴포넌트에 둔다 */
+:root{color-scheme:dark;--bg:#0a1fb0;--ink:#fff;--soft:#c9d3ff;--panel:#06137a;--line:#8fa2ff;--hot:#ffe14a;--hotink:#06137a;--mark:#ffe14a;
+--body:"Nanum Gothic Coding","D2Coding",monospace;--head:"Nanum Gothic Coding",monospace;--radius:0}
+:root[data-era="mix"]{color-scheme:light;--bg:#ff5fa2;--ink:#22062f;--soft:#4b0a3c;--panel:#fff;--line:#22062f;--hot:#1b2ee6;--hotink:#fff;--mark:#1b2ee6;
+--body:"Noto Sans KR",sans-serif;--head:"Black Han Sans",sans-serif;--radius:14px}
+:root[data-era="80"]{color-scheme:light;--bg:#f2b632;--ink:#2b1408;--soft:#5b3312;--panel:#fff6dc;--line:#2b1408;--hot:#c4261d;--hotink:#fff;--mark:#b01c14;
+--body:"Noto Sans KR",sans-serif;--head:"Yeon Sung","Black Han Sans",sans-serif;--radius:14px}
+:root[data-era="2000"]{color-scheme:light;--bg:#a9defa;--ink:#10293d;--soft:#234a66;--panel:#fff;--line:#1c5f8d;--hot:#c2410c;--hotink:#fff;--mark:#c2410c;
+--body:"Noto Sans KR",sans-serif;--head:"Jua","Black Han Sans",sans-serif;--radius:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+main,header,footer{max-width:1120px;margin:auto;padding:0 max(16px,3vw,env(safe-area-inset-right)) 0 max(16px,3vw,env(safe-area-inset-left))}
+h2{font:700 17px/1.4 var(--body);margin:0 0 10px;color:var(--soft)}
+button{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:2px solid var(--line);border-radius:var(--radius);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+button.main{background:var(--hot);border-color:var(--hot);color:var(--hotink);font-weight:700}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+/* 원문과 결과를 담는 두 칸 */
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:3px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.box section{padding:18px 20px;display:flex;flex-direction:column;min-height:320px}
+.box section+section{border-left:3px solid var(--line)}
+/* 휴대폰 화면. PC 화면은 위 규칙만 쓴다 */
+@media(max-width:680px){
+body{font-size:16px;-webkit-text-size-adjust:100%;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h2{font-size:15px;margin-bottom:6px}
+.box{grid-template-columns:minmax(0,1fr)}
+.box section{position:relative;min-height:0;padding:12px 16px}
+.box section+section{border-left:0;border-top:3px solid var(--line)}
+}
