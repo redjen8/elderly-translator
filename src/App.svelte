@@ -6,7 +6,7 @@
   import ResultPane from './lib/components/ResultPane.svelte';
   import SourcePane from './lib/components/SourcePane.svelte';
   import WordNotes from './lib/components/WordNotes.svelte';
-  import { translate } from './lib/engine/index.ts';
+  import { another, translate } from './lib/engine/index.ts';
   import { ERAS, EXAMPLES, LEVELS } from './lib/options.ts';
   import { loadSettings, saveChoice } from './lib/settings.ts';
 
@@ -14,12 +14,31 @@
   const result = $derived(translate(settings.source, settings));
 
   let sourcePane: SourcePane;
+  let resultPane: ResultPane;
   let photoSheet: PhotoSheet;
+  let box: HTMLElement;
+
+  /** "다르게 바꾸기"로 이미 보여 준 결과 */
+  const seen = new Set<string>();
 
   $effect.pre(() => {
     document.documentElement.dataset.era = settings.era;
     saveChoice(settings.era, settings.level);
   });
+
+  async function edited(pasted: boolean) {
+    seen.clear();
+    await tick();
+    // 휴대폰에서 긴 글을 붙여 넣으면 원문과 결과가 함께 보이는 자리로 옮긴다
+    if (pasted && matchMedia('(max-width:680px)').matches && resultPane.covered()) box.scrollIntoView({ block: 'start' });
+  }
+
+  function again() {
+    const next = another(settings.source, settings, seen);
+    if (next === null) return false;
+    settings.seed = next;
+    return true;
+  }
 
   async function useExample(text: string) {
     settings.source = text;
@@ -33,9 +52,9 @@
   <OptionGroup legend="말투" name="era" options={ERAS} bind:value={settings.era} />
 </header>
 <main>
-  <div class="box">
-    <SourcePane bind:this={sourcePane} bind:value={settings.source} />
-    <ResultPane {settings} text={result.text} onagain={() => settings.seed++} onphoto={(file, url) => photoSheet.show(file, url)} />
+  <div class="box" bind:this={box}>
+    <SourcePane bind:this={sourcePane} bind:value={settings.source} onedit={edited} />
+    <ResultPane bind:this={resultPane} {settings} text={result.text} onagain={again} onphoto={(file, url) => photoSheet.show(file, url)} />
   </div>
   <div class="controls">
     <OptionGroup legend="진하기" name="level" options={LEVELS} bind:value={settings.level} />

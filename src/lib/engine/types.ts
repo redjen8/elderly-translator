@@ -15,17 +15,26 @@ export interface Stem { s: string; pos: Pos }
 export interface Clause extends Stem { kind: 'say' | 'ask'; polite: Polite; yo?: string }
 /** 시키는 말. s는 어간 */
 export interface Request { kind: 'req'; polite: Polite; s: string; pos?: undefined }
+/** 함께하자는 말. s는 어간 */
+export interface Let { kind: 'let'; polite: Polite; s: string; pos?: undefined; yo?: string }
+/** 전하는 말(결혼한대)과 하겠다는 말(갈래). s는 전한 문장이나 어간, cut은 원래 꼴 */
+export interface Heard { kind: 'heard'; polite: Polite; s: string; cut: string; pos?: undefined }
+export interface Want { kind: 'want'; polite: Polite; s: string; cut: string; pos?: undefined }
 /** 어간을 풀지 않고 말끝만 갈아 끼우는 문장 */
-export interface Tail { kind: 'tail'; tag: TailTag; cut: string; pos?: undefined }
-export type Parsed = Clause | Request | Tail;
+export type Tail =
+  | { kind: 'tail'; tag: TailTag; cut: string; polite?: undefined; pos?: undefined }
+  | { kind: 'tail'; tag: '지'; cut: string; polite?: undefined; s: string; pos: Pos }
+  | { kind: 'tail'; tag: '아'; cut: string; polite?: undefined; s: string; pos?: undefined };
+export type Parsed = Clause | Request | Let | Heard | Want | Tail;
 export type TailTag =
-  | '합시다' | '네요' | '군요' | '지요' | '거든요' | '데요' | '게요' | '까요' | '나요' | '요'
-  | '까' | '가' | '자' | '구나' | '네' | '거든' | '데' | '게' | '끝';
+  | '네요' | '군요' | '지요' | '거든요' | '데요' | '게요' | '까요' | '나요' | '요'
+  | '까' | '가' | '구나' | '네' | '거든' | '데' | '게' | '끝';
 
 export type Pick = (list: string[]) => string;
-export interface Context { grief: boolean; me: boolean; q: boolean; b: string; sad: boolean }
-/** 문장 사이에 이어지는 상태: 바로 앞 말끝, 앞 문장에 추임새를 붙였는지 */
-export interface State { prev: string; lead: boolean }
+/** calm은 들뜬 말끝을, mute는 신난 추임새를 쓰지 않는 문장 */
+export interface Context { grief: boolean; me: boolean; q: boolean; b: string; calm: boolean; mute: boolean }
+/** 문장 사이에 이어지는 상태: 바로 앞 말끝, 앞 문장에 추임새를 붙였는지, 앞 문장이 속상한 일인지, 글에 큰일이 있는지 */
+export interface State { prev: string; lead: boolean; sad: boolean; heavy: boolean }
 
 export interface Note { from: string; to: string; why: string }
 export interface Translation { text: string; notes: Note[] }
