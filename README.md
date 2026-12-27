@@ -68,6 +68,7 @@ npm run build   # dist/에 배포용 파일 만들기
 
 - 90년대 PC통신: [프레시안, 1996년 표현 인용](https://pressian.com/pages/articles/40424), [국립국어원 새국어소식](https://korean.go.kr/nkview/nknews/200201/42_5.html), [주간경향, 1990년대 신조어](https://weekly.khan.co.kr/article/201812171453101), [더팩트, 당근이지](https://news.tf.co.kr/read/life/1006008.htm)
 - 요즘 말하는 늙크크 말투: [엘르](https://www.elle.co.kr/article/1913071), [경향신문](https://www.khan.co.kr/article/202609231203001), [옛 표현 모음](https://tali.kr/vintage-chat-slang)
+- 들뜬 늙크크의 "오케이 휘비고", "개꿀 캡짱 아니냐", "공부방", "동년배"는 대학생인 척하는 늙크크 글을 옮긴 짤에서 가져왔습니다. "휘비고"의 유래는 확인하지 못했습니다.
 - 80년대 말끝(-구먼, -단 말이지, -다 이거야)과 추임새는 문헌 목록이 아니라 일반적인 구어 지식을 바탕으로 골랐습니다.
 
 ### 00년대 누리꾼

@@ -6,6 +6,9 @@ import { verb } from './stems.ts';
 import type { Era, Level, Note, Options, Pick, State, Translation } from './types.ts';
 import { ADV, COP, FEEL, FEEL00, JOSA, NOUN, WHOLE, fixJosa, type Feel } from './vocab.ts';
 
+// "내가" 없이 한턱내는 말: "커피 한 잔 살게요". "혼자 살게"와 가르려고 먹을 것이 있을 때만 읽는다
+const TREAT = /^((?:.*\s)?(?:밥|점심|저녁|커피|술|맥주|치킨|피자|떡볶이|고기|간식|아이스크림|한턱)(?:은|는|을|를|도)?\s(?:한 ?(?:번|잔|끼|턱)\s)?)(살게|쏠게)요?$/;
+
 function hash(s: string) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 
 function sentence(raw: string, era: Era, lv: Level, seed: string, state: State, notes: Note[]): string {
@@ -30,6 +33,7 @@ function sentence(raw: string, era: Era, lv: Level, seed: string, state: State, 
   if (!heavy) for (const [e, re, out, why] of WHOLE) if (e === era && re.test(b) && (!q || /^안녕하/.test(b))) { const t = pick(out.length > 1 ? out : [out[0], /~!?$/.test(out[0]) ? out[0].replace(/~!?$/, '!') : out[0] + '~']); note(b, t.replace(/[~^!\s]+$/, ''), why); return pre + t + post; }
 
   const swap = (list: Feel[]) => {
+    if (q && /(지|지요|죠)$/.test(b)) return;   // "치사하지?"는 맞장구를 구하는 말이라 그대로 둔다
     for (const [stems, to, why] of list) for (const [stem, re] of stems) if (re.test(b)) {
       note(plain(verb(stem)), to, why);
       b = b.replace(re, (_, s, now) => s + to + (now ? ida(to) + '다' : jong(to) ? '이었다' : '였다'));
@@ -38,9 +42,13 @@ function sentence(raw: string, era: Era, lv: Level, seed: string, state: State, 
   };
   if (era === 'mix') {
     b = b.replace(/(^|\s)저(는|도|를|한테|에게|만)(?=\s)/g, '$1나$2').replace(/(^|\s)제(가)?(?=\s)/g, '$1내$2').replace(/(^|\s)저희(?=[는가도를의\s])/g, '$1우리');
-    const buy = b.match(/^((?:.*\s)?내가\s(?!.*(?:에서|에|서)\s).*?)살게요?$/);
-    if (buy && !q && !heavy) { note('살게', '쏜다', '한턱낸다는 말'); return pre + (lv > 1 ? pick(['좋아 기분이다! ', '에라 모르겠다! ', '오늘은 내가 왕이다! ']) : '') + buy[1] + pick(['쏜다!', '쏜다! 빵야~!']) + (lv > 2 ? ' 오예~!' : '') + post; }
+    if (!heavy) b = b.replace(/^(맞아요?|맞습니다), ?(?=\S)/, (_, w) => { note(w, '맞지맞지', '맞장구'); return '맞지맞지, '; });
+    const buy = b.match(/^((?:.*\s)?내가\s(?!.*(?:에서|에|서)\s).*?)(살게|쏠게)요?$/) || b.match(TREAT);
+    if (buy && !q && !heavy && !/(^|\s)(총|활|화살|대포)/.test(b)) { note(buy[2], '쏜다', '한턱낸다는 말'); return pre + (lv > 1 ? pick(['좋아 기분이다! ', '에라 모르겠다! ', '오늘은 내가 왕이다! ']) : '') + buy[1] + pick(['쏜다!', '쏜다! 빵야~!']) + (lv > 2 ? ' 오예~!' : '') + post; }
     b = b.replace(/(^|\s)(?:정말|진짜|너무|매우|아주|굉장히|엄청) 좋(다|아|아요|습니다|네|네요|(았(?:다|어|어요|습니다|네요)))$/, (_, s, t, past) => { note('정말 좋다', '완전 캡짱이다', '"캡"과 "짱"을 겹친 90년대 말'); return s + '완전 캡짱' + (past ? '이었다' : '이다'); });
+    // "정말 좋지 않아?"는 좋다는 말이지만 "몸이 정말 좋지 않아?"는 걱정하는 말이다
+    if (q && !heavy && !/(몸|기분|속|상태|컨디션|건강|사이|안색|표정)(이|가|은|는|도)?\s/.test(b))
+      b = b.replace(/(^|\s)(?:정말|진짜|완전|엄청) 좋지 않(?:아|아요|니|냐|나요|습니까)$/, (_, s) => { note('정말 좋지 않아?', '개꿀 캡짱 아니냐?', '"개꿀"과 "캡짱"을 겹쳐 맞장구를 구하는 말'); return s + '완전 개꿀 캡짱 아니야'; });
     if (!heavy) swap(FEEL);
   }
 
